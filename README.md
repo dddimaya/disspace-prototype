@@ -2,7 +2,7 @@
 
 Учебный прототип новой версии DiSpace: модуль учёта посещаемости для старосты группы.
 
-**Демо:** https://dddimaya.github.io/disspace-prototype/
+**Демо:** https://dddimaya.github.io/dispace-prototype/
 
 ## Возможности
 
