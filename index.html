@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiSpace — прототип</title>
+<style>
+:root{--green:#00a86b;--green-bg:#eafaf3;--line:#ececec;--muted:#999;--text:#222}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Onest,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:#fff;font-size:13px}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header{height:53px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;box-shadow:0 1px 4px #0000000f;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:600}
+.logo i{font-style:normal;background:#00c27a;color:#fff;border-radius:5px;font-size:12px;font-weight:700;padding:2px 4px}
+.badge{font-size:10px;color:#8a6d00;background:#fff6d6;border-radius:4px;padding:3px 7px;margin-left:8px;font-weight:500}
+.user{display:flex;align-items:center;gap:18px;font-size:11px}
+.flag{display:inline-block;width:16px;height:11px;background:linear-gradient(#fff 33%,#0039a6 33% 66%,#d52b1e 66%);border:1px solid #ddd;vertical-align:-1px;margin-right:5px}
+.ava{width:30px;height:30px;border-radius:50%;background:#ccc;border:2px solid #00c27a;color:#fff;display:grid;place-items:center;font-weight:600}
+.who b{display:block}.who span{color:var(--muted);font-size:10px}
+.who em{font-style:normal;color:var(--green);background:var(--green-bg);border-radius:4px;padding:0 5px;margin-left:5px}
+.layout{display:flex;min-height:calc(100vh - 53px)}
+aside{width:262px;flex:none;border-right:1px solid var(--line);box-shadow:1px 0 4px #0000000a;padding:23px 17px 20px 6.4%;width:calc(6.4% + 180px)}
+.nav{display:flex;align-items:center;gap:10px;width:100%;height:30px;margin-bottom:3px;padding:0 8px;border:0;background:none;border-radius:6px;font-size:11.5px;font-weight:500;color:#555;text-align:left}
+.nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button.nav[data-go]{cursor:pointer}button.nav[data-go]:hover{background:#f7f7f7}
+.nav.active{background:#f4f4f4!important;color:#111}
+.nav:disabled{cursor:default}
+.group{font-size:9px;color:#aaa;text-transform:uppercase;padding:8px 8px 7px}
+.v2{justify-content:center;background:#f8f8f8;color:var(--green);margin-top:8px}
+.foot{border-top:1px solid var(--line);margin-top:12px;padding:14px 0;font-size:9px;color:#aaa;line-height:2}
+main{flex:1;min-width:0;padding:25px 7.4% 40px 29px}
+h1{font-size:22px;margin:11px 0 9px}h2{font-size:16px}
+.hello,.sub{color:#888;font-size:12px}
+.week{display:inline-block;color:var(--green);background:var(--green-bg);padding:4px 6px;border-radius:4px;font-size:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.link{color:var(--green);text-decoration:underline;font-size:11px;font-weight:500;margin-left:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);margin-top:18px}
+.cal>b{text-align:center;font-weight:400;color:#999;font-size:10px;padding-bottom:12px}
+.cal>b:nth-child(7){color:var(--green);font-weight:700}
+.cal>div{height:124px;border:1px solid var(--line);border-left:0;text-align:right;padding:8px;color:#aaa;font-size:11px}
+.cal>div:nth-child(8){border-left:1px solid var(--line);border-radius:6px 0 0 6px;color:#111;font-weight:600}
+.cal>div:last-child{border-radius:0 6px 6px 0}
+.note{background:var(--green-bg);color:var(--green);border-radius:6px;padding:11px 14px;font-size:11px;margin-top:14px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0}
+.tab{border:0;background:none;padding:9px 12px;cursor:pointer;color:#777;font-weight:500;border-bottom:2px solid transparent}
+.tab.active{color:var(--green);border-color:var(--green)}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px}
+.fields{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:10px;color:#999}
+input,select{display:block;height:32px;margin-top:3px;padding:0 9px;border:1px solid #e4e4e4;border-radius:6px;background:#fff;color:#222;font-size:12px}
+.btn{height:32px;padding:0 14px;border-radius:6px;border:1px solid #e4e4e4;background:#fff;cursor:pointer;font-weight:500;font-size:12px}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th{font-size:10px;text-transform:uppercase;color:#999;font-weight:600;text-align:left;background:#fafafa;padding:10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px}
+td small{display:block;color:#aaa;font-size:10px}
+.st{min-width:112px;height:28px;border-radius:6px;border:1px solid;cursor:pointer;font-weight:600;font-size:11.5px}
+.st.p{color:var(--green);background:var(--green-bg);border-color:#c5ecdc}
+.st.a{color:#c0392b;background:#fdeeee;border-color:#f5cfcf}
+.st.u{color:#a96a00;background:#fff5e0;border-color:#f3dfb0}
+.bottom{margin-top:14px}.counts{color:#888}
+.scroll{overflow-x:auto}
+.sheet table.marks{table-layout:fixed;border-collapse:separate;border-spacing:0;border-top:1px solid #333;border-left:1px solid #333}
+.sheet table.marks th,.sheet table.marks td{border:0;border-right:1px solid #333;border-bottom:1px solid #333;background:none;padding:5px 1px;font-size:10px;letter-spacing:0}
+.sheet table.marks th{text-transform:none;color:#333}
+.sheet table.marks th:nth-child(-n+2),.sheet table.marks td:nth-child(-n+2){padding-left:4px;padding-right:2px}
+.sheet table.marks td:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+.sheet table.marks th{font-size:9px}
+.block{break-inside:avoid}
+.sheet{border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px #0000000a;max-width:1100px;margin:18px auto 0;padding:34px 30px}
+.sheet h3{text-align:center;font-size:15px}.center{text-align:center;color:#555;line-height:1.6}
+.sheet .meta{margin-top:20px;font-size:11px}
+.sheet th,.sheet td{text-align:center;padding:8px 5px}
+.sheet th:nth-child(2),.sheet td:nth-child(2){text-align:left}
+.sheet td:nth-child(2){white-space:nowrap}
+.sheet th small{display:block;font-weight:400}
+.legend{font-size:10px;color:#666;margin-top:12px}
+.sign{display:flex;gap:60px;margin-top:40px}
+.sign div{flex:1;border-top:1px solid #777;padding-top:6px;font-size:11px;color:#555}
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:6px 0}
+.lang-list{position:absolute;top:100%;right:0;z-index:6;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px #0000001f;padding:6px}
+.lang-list button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:8px;cursor:pointer;font-size:13px;text-align:left;border-radius:5px}
+.lang-list button:hover{background:#f7f7f7}
+.lang-list button[aria-checked=true]::after{content:'✓';margin-left:auto;color:var(--green)}
+.lang svg{width:20px;height:14px;flex:none;border:1px solid #ddd}
+.burger,.drawer-top,.shade{display:none}
+@media screen and (max-width:760px){
+ body{font-size:15px}
+ header{position:sticky;top:0;z-index:2;height:64px;padding:0 14px;background:#fff;border-bottom:3px solid #f2f2f2}
+ .burger{display:block;border:0;background:none;font-size:24px;color:#777;padding:6px 10px 8px 0;cursor:pointer}
+ .logo{margin-right:auto;font-size:0;gap:8px}.logo i{font-size:18px;padding:7px 6px;border-radius:7px}
+ .badge{font-size:10px;margin:0}
+ .user{gap:10px}.user .lang,.who{display:none}
+ .lang-list button{padding:11px 8px;font-size:15px}.ava{width:44px;height:44px;font-size:15px}
+ .layout{display:block}
+ aside{position:fixed;z-index:4;top:0;bottom:0;left:0;width:min(300px,82vw);padding:14px 18px;background:#fff;border:0;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .menu-open aside{transform:none;visibility:visible}
+ .menu-open{overflow:hidden}
+ .menu-open .shade{display:block;position:fixed;inset:0;z-index:3;background:#fff9;backdrop-filter:blur(4px)}
+ .drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+ .drawer-top>button{border:0;background:none;font-size:28px;color:#777;padding:0 8px;cursor:pointer}
+ .drawer-user{padding:0 8px 12px;font-size:14px}.drawer-user span{color:var(--muted);font-size:12px;display:block}
+ .nav{height:44px;font-size:15px;gap:14px}.nav svg{width:20px;height:20px}
+ .group{font-size:12px;padding:12px 8px 8px}.foot{font-size:11px}
+ main{padding:26px 18px 40px}
+ .hello{font-size:15px}#home h1{font-size:32px;line-height:1.5}
+ .week{font-size:13px;padding:8px 10px}.link{font-size:15px}
+ .calwrap{overflow-x:auto}.cal{width:1080px}.cal>div{height:210px;font-size:15px}.cal>b{font-size:14px}
+ #home h2{font-size:23px;width:100%}#home h2+span .link{margin:0 18px 0 0}
+ #home .note{font-size:15px;padding:24px 18px}
+ .tabs{gap:0}.tab{flex:1;padding:12px 4px;font-size:13px}
+ .card{padding:12px}.fields>label{flex:1 1 100%}.fields input,.fields select{width:100%;height:42px;font-size:16px}
+ .btn{height:42px}#save,#make,#print{width:100%}
+ .st{height:40px}
+ #students th,#students td{padding:9px 3px;font-size:12px}#students th{font-size:8.5px}
+ #students th:nth-child(3),#students td:nth-child(3){display:none}
+ .sheet{padding:18px 10px}
+}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ header,aside,.noprint{display:none!important}
+ .layout{display:block;min-height:0}.shade,.burger,.drawer-top{display:none!important}main{padding:9mm 10mm 0}
+ .block+.block{padding-top:8mm}
+ .sheet{border:0;box-shadow:none;margin:0;padding:0;max-width:none}
+ .scroll{overflow:visible}
+ tr,.sign{break-inside:avoid}
+ .dense h3{font-size:13px}.dense .center{line-height:1.3;font-size:11px}.dense .meta{margin-top:6px}
+ .dense table.marks{margin-top:6px}
+ .dense table.marks td{padding-top:0;padding-bottom:0;height:4.2mm;line-height:1.1;font-size:9px;white-space:nowrap}
+ .dense table.marks th{padding-top:2px;padding-bottom:2px;line-height:1.15}
+ .dense .legend{margin-top:5px}.dense .sign{margin-top:22px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+ <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+ <div class="logo"><i>ED</i>DiSpace<span class="badge">Прототип</span></div>
+ <div class="user">
+  <div class="lang"></div>
+  <span aria-hidden="true">🔔︎</span>
+  <div class="ava">ИИ</div>
+  <div class="who"><b>Иванов И. И.</b><span>АВТ-644</span><em>Староста</em></div>
+  <span>⌄</span>
+ </div>
+</header>
+
+<div class="layout">
+<div class="shade" id="shade"></div>
+<aside id="side"></aside>
+<main>
+
+<section id="home">
+ <div class="hello">Добрый день, Иван!</div>
+ <h1>29 ноября, воскресенье</h1>
+ <div class="row"><span class="week">13 учебная неделя</span><span class="link">Все события</span></div>
+ <div class="calwrap">
+ <div class="cal">
+  <b>ПН</b><b>ВТ</b><b>СР</b><b>ЧТ</b><b>ПТ</b><b>СБ</b><b>ВС</b>
+  <div>30</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+ </div>
+ </div>
+ <div class="row" style="margin-top:38px"><h2>Новости DiSpace</h2><span><span class="link">Все новости</span><span class="link">На сайт центра</span></span></div>
+ <div class="note">📢︎ &nbsp;<span>Новостей нет</span></div>
+</section>
+
+<section id="att" hidden>
+ <div class="noprint">
+  <h1 id="title" style="margin-top:0"></h1>
+  <div class="sub" id="subtitle"></div>
+  <nav class="tabs">
+   <button class="tab" data-tab="journal">Журнал</button>
+   <button class="tab" data-tab="students">Список студентов</button>
+   <button class="tab" data-tab="report">Отчёт</button>
+  </nav>
+ </div>
+
+ <div id="journal" class="card">
+  <div class="fields">
+   <label>Дата<input type="date" id="date" value="2026-11-05"></label>
+   <label>Дисциплина<select id="subject"></select></label>
+   <label>Тип занятия<select id="type"></select></label>
+   <label>Пара<select id="pair"></select></label>
+  </div>
+  <div class="note">Нажимайте на статус, чтобы переключать отметку: присутствовал → отсутствовал → УП (уважительная причина).</div>
+  <div class="row bottom"><b>Состав группы · <span id="n"></span> студентов</b>
+   <span><button class="btn" id="allP">Все присутствуют</button> <button class="btn" id="allA">Все отсутствуют</button></span></div>
+  <table><thead><tr><th>Студент</th><th>Статус посещения</th></tr></thead><tbody id="jbody"></tbody></table>
+  <div class="row bottom"><span class="counts" id="counts"></span><button class="btn primary" id="save">Сохранить занятие</button></div>
+  <div class="note" id="msg" role="status" hidden></div>
+ </div>
+
+ <div id="students" hidden>
+  <div class="card"><h2>Студенты группы</h2>
+   <div class="scroll"><table><thead><tr><th>№</th><th>ФИО</th><th>Группа</th><th>Посещаемость</th><th>Пропуски</th><th>УП</th></tr></thead><tbody id="sbody"></tbody></table></div>
+  </div>
+  <div class="note">Староста работает только со своей группой. Посещаемость — доля занятий, на которых студент присутствовал. В пропуски УП не входит и считается отдельно.</div>
+ </div>
+
+ <div id="report" hidden>
+  <div class="card noprint">
+   <div class="fields">
+    <label>Дисциплина<select id="rsubject"></select></label>
+    <label>Тип занятия<select id="rtype"><option value="">Л и П</option><option value="Л">Лекции (Л)</option><option value="П">Практики (П)</option></select></label>
+    <label>С даты<input type="date" id="from" value="2026-09-01"></label>
+    <label>По дату<input type="date" id="to" value="2026-12-31"></label>
+    <button class="btn primary" id="make">Сформировать отчёт</button>
+    <button class="btn" id="print" disabled>🖨︎ <span>Печать отчёта</span></button>
+   </div>
+   <div class="sub" id="rmsg" role="status" style="margin-top:10px">Выберите параметры и нажмите «Сформировать отчёт». В окне печати можно сохранить его в PDF.</div>
+  </div>
+  <div id="sheet" class="sheet" hidden></div>
+ </div>
+</section>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const GROUP='АВТ-644';
+const STUDENTS=['Алексеев Артём','Беляева Мария','Васильев Илья','Громова Анна','Дмитриев Максим','Егорова Софья','Захаров Кирилл','Иванова Полина'];
+const TYPES={'История России':'ЛП','Линейная алгебра':'ЛП','Математический анализ':'ЛП','ОЛиКК':'ЛП','ОРГ':'ЛП','Информатика':'Л','Иностранный язык':'П'};
+const SUBJECTS=Object.keys(TYPES);
+const KIND={'Л':'Лекция (Л)','П':'Практика (П)'};
+const PAIRS=['08:30–10:00','10:15–11:45','12:00–13:30','14:00–15:30','15:45–17:15'];
+const NAMES={p:'Присутствовал',a:'Отсутствовал',u:'УП'};
+const MARK={p:'+',a:'Н',u:'УП'};
+const KEY='eduspace-attendance-v2';
+
+let lessons=[
+ {date:'2026-10-27',pair:1,subject:'История России',type:'Л',marks:[...'ppappupp']},
+ {date:'2026-10-29',pair:1,subject:'Линейная алгебра',type:'П',marks:[...'pppapppp']},
+ {date:'2026-11-02',pair:1,subject:'Математический анализ',type:'Л',marks:[...'pappppap']},
+ {date:'2026-11-04',pair:1,subject:'Информатика',type:'Л',marks:[...'ppppappu']}
+];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))lessons=s}catch(e){}
+let draft=[];
+
+/* Меню: работают только «Главная» и «Посещаемость» */
+const I={
+ home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+ cap:'M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5',doc:'M5 3h14v18H5zM9 8h6M9 12h6',
+ check:'M4 4h16v16H4zM8 12l3 3 5-6',chat:'M4 5h16v12H9l-5 4z',phone:'M6 3l4 5-2 3c2 3 3 4 6 6l3-2 4 4c-8 8-23-10-15-16z',
+ book:'M3 5h7l2 2 2-2h7v14h-7l-2 1-2-1H3zM12 7v13'};
+const MENU=[['Главная','home','home'],'Учебный процесс',['Посещаемость','check','att'],['События','cal'],['Дисциплины','cap'],['Мои курсы','doc'],['Каталог курсов','book'],['Тесты','check'],'Коммуникация',['Сообщения','chat'],'Помощь',['Поддержка','phone'],['Инструкции','book']];
+$('side').innerHTML=`<div class="drawer-top"><button id="close" aria-label="Закрыть меню">×</button><div class="lang"></div></div>
+ <div class="drawer-top drawer-user"><div><b>Иванов И. И.</b><span>АВТ-644 · Староста</span></div></div>`+MENU.map(m=>typeof m=='string'?`<div class="group">${m}</div>`:
+ `<button class="nav" ${m[2]?`data-go="${m[2]}"`:'disabled'}><svg viewBox="0 0 24 24"><path d="${I[m[1]]}"/></svg>${m[0]}</button>`).join('')
+ +'<button class="nav v2" disabled>DiSpace 2.0</button><div class="foot">Центр развития онлайн-обучения<br>Контакты · НГТУ · О сервисе<br>Учебный прототип, демонстрационные данные</div>';
+
+function menu(open){document.body.classList.toggle('menu-open',open);$('burger').setAttribute('aria-expanded',open)}
+$('burger').onclick=()=>menu(true);$('close').onclick=$('shade').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
+function go(page){
+ menu(false);window.scrollTo(0,0);
+ $('home').hidden=page!='home';$('att').hidden=page!='att';
+ document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go==page));
+}
+const HEAD={journal:['Журнал посещаемости','Выберите занятие и отметьте статус каждого студента.'],
+ students:['Список студентов','Состав демонстрационной группы'],
+ report:['Отчёт по посещаемости','Формирование и печать журнала за выбранный период.']};
+const head=n=>[T(HEAD[n][0]),T(HEAD[n][1])+(n=='students'?` ${GROUP}`:'')];
+function tab(name){
+ for(const k in HEAD)$(k).hidden=k!=name;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab==name));
+ [$('title').textContent,$('subtitle').textContent]=head(name);
+ if(name=='students')drawStudents();
+ if(name=='report')resetReport();
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+
+/* Языки */
+const D={"Прототип": ["Prototype", "Prototype", "学习原型"], "Староста": ["Group leader", "Délégué", "班长"], "Добрый день, Иван!": ["Good afternoon, Ivan!", "Bonjour, Ivan !", "你好，Ivan！"], "29 ноября, воскресенье": ["Sunday, November 29", "Dimanche 29 novembre", "11月29日 星期日"], "13 учебная неделя": ["Study week 13", "13e semaine de cours", "第13教学周"], "Все события": ["All events", "Tous les événements", "全部活动"], "ПН": ["MON", "LUN", "周一"], "ВТ": ["TUE", "MAR", "周二"], "СР": ["WED", "MER", "周三"], "ЧТ": ["THU", "JEU", "周四"], "ПТ": ["FRI", "VEN", "周五"], "СБ": ["SAT", "SAM", "周六"], "ВС": ["SUN", "DIM", "周日"], "Новости DiSpace": ["DiSpace news", "Actualités DiSpace", "DiSpace 新闻"], "Все новости": ["All news", "Toutes les actualités", "全部新闻"], "На сайт центра": ["Center website", "Site du centre", "中心网站"], "Новостей нет": ["No news", "Aucune actualité", "暂无新闻"], "Главная": ["Home", "Accueil", "首页"], "Учебный процесс": ["Studies", "Études", "学习"], "Посещаемость": ["Attendance", "Présence", "考勤"], "События": ["Events", "Événements", "活动"], "Дисциплины": ["Subjects", "Matières", "课程科目"], "Мои курсы": ["My courses", "Mes cours", "我的课程"], "Каталог курсов": ["Course catalog", "Catalogue des cours", "课程目录"], "Тесты": ["Tests", "Tests", "测验"], "Коммуникация": ["Communication", "Communication", "交流"], "Сообщения": ["Messages", "Messages", "消息"], "Помощь": ["Help", "Aide", "帮助"], "Поддержка": ["Support", "Assistance", "技术支持"], "Инструкции": ["Guides", "Guides", "使用说明"], "Центр развития онлайн-обучения": ["Online Learning Development Center", "Centre de développement de l’enseignement en ligne", "在线教学发展中心"], "Контакты · НГТУ · О сервисе": ["Contacts · NSTU · About", "Contacts · Université · À propos", "联系方式 · 新西伯利亚国立技术大学 · 关于"], "Учебный прототип, демонстрационные данные": ["Study prototype, demo data", "Prototype d’étude, données fictives", "学习原型，演示数据"], "АВТ-644 · Староста": ["АВТ-644 · Group leader", "АВТ-644 · Délégué", "АВТ-644 · 班长"], "Журнал": ["Journal", "Registre", "考勤簿"], "Список студентов": ["Students", "Étudiants", "学生名单"], "Отчёт": ["Report", "Rapport", "报表"], "Дата": ["Date", "Date", "日期"], "Дисциплина": ["Subject", "Matière", "科目"], "Тип занятия": ["Class type", "Type de cours", "课型"], "Пара": ["Period", "Créneau", "节次"], "Нажимайте на статус, чтобы переключать отметку: присутствовал → отсутствовал → УП (уважительная причина).": ["Tap a status to switch it: present → absent → EX (excused).", "Touchez un statut pour le changer : présent → absent → AJ (absence justifiée).", "点击状态可切换：出勤 → 缺勤 → 假（请假）。"], "Состав группы ·": ["Group ·", "Groupe ·", "班级人数 ·"], "студентов": ["students", "étudiants", "名学生"], "Все присутствуют": ["All present", "Tous présents", "全部出勤"], "Все отсутствуют": ["All absent", "Tous absents", "全部缺勤"], "Студент": ["Student", "Étudiant", "学生"], "Статус посещения": ["Attendance status", "Statut de présence", "考勤状态"], "Сохранить занятие": ["Save class", "Enregistrer le cours", "保存本节课"], "Студенты группы": ["Group students", "Étudiants du groupe", "本班学生"], "ФИО": ["Name", "Nom", "姓名"], "Группа": ["Group", "Groupe", "班级"], "Пропуски": ["Absences", "Absences", "缺勤"], "УП": ["EX", "AJ", "假"], "Староста работает только со своей группой. Посещаемость — доля занятий, на которых студент присутствовал. В пропуски УП не входит и считается отдельно.": ["The group leader works only with their own group. Attendance is the share of classes the student was present at. Excused absences are counted separately.", "Le délégué ne gère que son groupe. La présence est la part des cours suivis. Les absences justifiées sont comptées à part.", "班长只能管理本班。出勤率为学生出勤课次所占比例。请假单独统计，不计入缺勤。"], "Л и П": ["Lectures and practicals", "CM et TD", "讲课和实践"], "Лекции (Л)": ["Lectures (L)", "Cours magistraux (CM)", "讲课（讲）"], "Практики (П)": ["Practicals (P)", "Travaux dirigés (TD)", "实践课（实）"], "С даты": ["From", "Du", "开始日期"], "По дату": ["To", "Au", "结束日期"], "Сформировать отчёт": ["Create report", "Générer le rapport", "生成报表"], "Печать отчёта": ["Print report", "Imprimer le rapport", "打印报表"], "Выберите параметры и нажмите «Сформировать отчёт». В окне печати можно сохранить его в PDF.": ["Choose the options and press “Create report”. You can save it as PDF in the print window.", "Choisissez les options puis « Générer le rapport ». Vous pouvez l’enregistrer en PDF à l’impression.", "选择条件后点击“生成报表”。可在打印窗口中另存为 PDF。"], "История России": ["History of Russia", "Histoire de la Russie", "俄罗斯历史"], "Линейная алгебра": ["Linear Algebra", "Algèbre linéaire", "线性代数"], "Математический анализ": ["Calculus", "Analyse mathématique", "数学分析"], "Информатика": ["Computer Science", "Informatique", "信息学"], "Иностранный язык": ["Foreign Language", "Langue étrangère", "外语"], "пара": ["period", "créneau", "节"], "Лекция (Л)": ["Lecture (L)", "Cours magistral (CM)", "讲课（讲）"], "Практика (П)": ["Practical (P)", "Travaux dirigés (TD)", "实践课（实）"], "Присутствовал": ["Present", "Présent", "出勤"], "Отсутствовал": ["Absent", "Absent", "缺勤"], "Присутствуют": ["Present", "Présents", "出勤"], "Отсутствуют": ["Absent", "Absents", "缺勤"], "Журнал посещаемости": ["Attendance journal", "Registre de présence", "考勤簿"], "Выберите занятие и отметьте статус каждого студента.": ["Select a class and mark each student.", "Choisissez un cours et notez chaque étudiant.", "选择课次并标记每位学生的状态。"], "Состав демонстрационной группы": ["Demo group", "Groupe de démonstration", "演示班级"], "Отчёт по посещаемости": ["Attendance report", "Rapport de présence", "考勤报表"], "Формирование и печать журнала за выбранный период.": ["Create and print the journal for a period.", "Générer et imprimer le registre d’une période.", "生成并打印所选时段的考勤簿。"], "Укажите дату занятия.": ["Enter the class date.", "Indiquez la date du cours.", "请填写上课日期。"], "Занятие сохранено.": ["Class saved.", "Cours enregistré.", "已保存。"], "Занятие учтено, но браузер не позволил сохранить его после перезагрузки.": ["Recorded, but the browser will not keep it after reload.", "Pris en compte, mais le navigateur ne le conservera pas.", "已记录，但浏览器无法在刷新后保留。"], "За выбранный период занятий нет. Измените параметры.": ["No classes for this selection. Change the options.", "Aucun cours pour cette sélection. Modifiez les options.", "所选条件下没有课次，请修改条件。"], "Отчёт сформирован. Занятий": ["Report created. Classes", "Rapport généré. Cours", "报表已生成。课次"], "ЖУРНАЛ УЧЁТА ПОСЕЩАЕМОСТИ": ["ATTENDANCE REGISTER", "REGISTRE DE PRÉSENCE", "考勤登记表"], "по дисциплине": ["Subject:", "Matière :", "科目："], "лекции": ["lectures", "cours magistraux", "讲课"], "практики": ["practicals", "travaux dirigés", "实践课"], "лекции и практики": ["lectures and practicals", "CM et TD", "讲课和实践"], "Учебный прототип · демонстрационные данные": ["Study prototype · demo data", "Prototype d’étude · données fictives", "学习原型 · 演示数据"], "Осенний семестр 2026/2027 уч. года": ["Autumn semester 2026/2027", "Semestre d’automne 2026/2027", "2026/2027学年秋季学期"], "В шапке столбца: дата, тип занятия (Л/П) · номер пары": ["Column header: date, class type (L/P) · period", "En-tête : date, type (CM/TD) · créneau", "表头：日期、课型（讲/实）· 节次"], "Сформирован": ["Created", "Généré le", "生成日期"], "ФИО студента": ["Student name", "Nom de l’étudiant", "学生姓名"], "Всего": ["Total", "Total", "合计"], "Н": ["A", "A", "缺"], "Обозначения: «+» — присутствовал; «Н» — отсутствовал; «УП» — уважительная причина.": ["Key: “+” present; “A” absent; “EX” excused.", "Légende : « + » présent ; « A » absent ; « AJ » absence justifiée.", "说明：“+”出勤；“缺”缺勤；“假”请假。"], "Староста группы": ["Group leader", "Délégué du groupe", "班长"], "Преподаватель": ["Instructor", "Enseignant", "任课教师"], "Л": ["L", "CM", "讲"], "П": ["P", "TD", "实"]};
+const LANGS=[['ru','RU','Русский'],['en','EN','English'],['fr','FR','Français'],['zh','ZH','中文']];
+const box=body=>`<svg viewBox="0 0 30 20" aria-hidden="true">${body}</svg>`;
+const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const FLAG={
+ ru:box(rect(0,0,30,20,'#fff')+rect(0,6.7,30,6.7,'#0039a6')+rect(0,13.4,30,6.6,'#d52b1e')),
+ en:box(rect(0,0,30,20,'#012169')+'<path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/>'+rect(12,0,6,20,'#fff')+rect(0,7,30,6,'#fff')+rect(13.2,0,3.6,20,'#c8102e')+rect(0,8.2,30,3.6,'#c8102e')),
+ fr:box(rect(0,0,10,20,'#002654')+rect(10,0,10,20,'#fff')+rect(20,0,10,20,'#ce1126')),
+ zh:box(rect(0,0,30,20,'#de2910')+'<g fill="#ffde00" font-size="9"><text x="2" y="10">★</text><text x="11" y="5" font-size="4">★</text><text x="13" y="8" font-size="4">★</text><text x="13" y="12" font-size="4">★</text><text x="11" y="15" font-size="4">★</text></g>')};
+let lang='ru';
+try{const v=localStorage.getItem('eduspace-lang');if(LANGS.some(l=>l[0]==v))lang=v}catch(e){}
+const T=s=>lang=='ru'||!D[s]?s:D[s][['en','fr','zh'].indexOf(lang)];
+const nodes=[];
+function collect(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ for(let n;(n=w.nextNode());){const k=n.nodeValue.trim().replace(/\s+/g,' ');if(D[k]&&!n.parentElement.closest('script,.lang'))nodes.push([n,k,n.nodeValue])}
+}
+function drawLang(){
+ const cur=LANGS.find(l=>l[0]==lang);
+ document.querySelectorAll('.lang').forEach(el=>el.innerHTML=`<button class="lang-btn" aria-expanded="false">${FLAG[lang]}${cur[1]} <span>⌄</span></button><div class="lang-list" role="menu" hidden>${LANGS.map(l=>`<button role="menuitemradio" aria-checked="${l[0]==lang}" data-lang="${l[0]}">${FLAG[l[0]]}${l[2]}</button>`).join('')}</div>`);
+}
+function closeLang(){
+ document.querySelectorAll('.lang-list').forEach(x=>x.hidden=true);
+ document.querySelectorAll('.lang-btn').forEach(x=>{x.setAttribute('aria-expanded',false);x.lastElementChild.textContent='⌄'});
+}
+document.addEventListener('click',e=>{
+ const item=e.target.closest('[data-lang]'),btn=e.target.closest('.lang-btn');
+ if(item){setLang(item.dataset.lang);return}
+ const open=btn&&btn.nextElementSibling.hidden;
+ closeLang();
+ if(open){btn.nextElementSibling.hidden=false;btn.setAttribute('aria-expanded',true);btn.lastElementChild.textContent='⌃'}
+});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeLang()});
+function setLang(code){
+ const shown=!$('sheet').hidden;
+ lang=code;
+ try{localStorage.setItem('eduspace-lang',code)}catch(e){}
+ document.documentElement.lang=code;
+ nodes.forEach(([n,k,orig])=>n.nodeValue=orig.replace(orig.trim(),()=>T(k)));
+ [...$('pair').options].forEach((o,i)=>o.text=`${i+1} ${T('пара')} · ${PAIRS[i]}`);
+ fillTypes($('type').value);drawLang();drawJournal();drawStudents();
+ const name=document.querySelector('.tab.active').dataset.tab;
+ [$('title').textContent,$('subtitle').textContent]=head(name);
+ $('msg').hidden=true;
+ if(shown)$('make').onclick();else resetReport();
+}
+
+/* Журнал */
+SUBJECTS.forEach(s=>$('subject').add(new Option(s,s)));
+PAIRS.forEach((t,i)=>$('pair').add(new Option(`${i+1} пара · ${t}`,i+1)));
+SUBJECTS.forEach(s=>$('rsubject').add(new Option(s,s)));
+$('n').textContent=STUDENTS.length;
+function fillTypes(value){
+ const t=[...TYPES[$('subject').value]];
+ $('type').replaceChildren(...t.map(k=>new Option(T(KIND[k]),k)));
+ if(t.includes(value))$('type').value=value;
+}
+fillTypes();
+$('subject').onchange=()=>{fillTypes($('type').value);$('msg').hidden=true};
+$('type').onchange=()=>$('msg').hidden=true;
+const find=()=>lessons.find(l=>l.date==$('date').value&&l.pair==$('pair').value);
+function load(){
+ const l=find();
+ draft=l?[...l.marks]:STUDENTS.map(()=>'p');
+ if(l){$('subject').value=l.subject;fillTypes(l.type)}
+ $('msg').hidden=true;drawJournal();
+}
+function drawJournal(){
+ $('jbody').innerHTML=STUDENTS.map((s,i)=>`<tr><td><b>${s}</b><small>${GROUP}</small></td><td><button class="st ${draft[i]}" data-i="${i}">${T(NAMES[draft[i]])}</button></td></tr>`).join('');
+ const c=k=>draft.filter(x=>x==k).length;
+ $('counts').textContent=`${T('Присутствуют')}: ${c('p')} · ${T('Отсутствуют')}: ${c('a')} · ${T('УП')}: ${c('u')}`;
+}
+$('jbody').onclick=e=>{
+ const i=e.target.dataset.i;if(i===undefined)return;
+ draft[i]={p:'a',a:'u',u:'p'}[draft[i]];$('msg').hidden=true;drawJournal();
+ $('jbody').querySelector(`[data-i="${i}"]`).focus();
+};
+$('allP').onclick=()=>{draft.fill('p');$('msg').hidden=true;drawJournal()};
+$('allA').onclick=()=>{draft.fill('a');$('msg').hidden=true;drawJournal()};
+$('date').onchange=$('pair').onchange=load;
+$('save').onclick=()=>{
+ const date=$('date').value;
+ $('msg').hidden=false;
+ if(!date){$('msg').textContent=T('Укажите дату занятия.');return}
+ const rec={date,pair:+$('pair').value,subject:$('subject').value,type:$('type').value,marks:[...draft]},old=find();
+ if(old)Object.assign(old,rec);else lessons.push(rec);
+ lessons.sort((a,b)=>a.date.localeCompare(b.date)||a.pair-b.pair);
+ let stored=true;
+ try{localStorage.setItem(KEY,JSON.stringify(lessons))}catch(e){stored=false}
+ $('msg').textContent=T(stored?'Занятие сохранено.':'Занятие учтено, но браузер не позволил сохранить его после перезагрузки.');
+};
+
+/* Список студентов */
+function drawStudents(){
+ $('sbody').innerHTML=STUDENTS.map((s,i)=>{
+  const m=lessons.map(l=>l.marks[i]);
+  const pct=m.length?Math.round(m.filter(x=>x=='p').length/m.length*100)+'%':'—';
+  return `<tr><td>${i+1}</td><td><b>${s}</b></td><td>${GROUP}</td><td>${pct}</td><td>${m.filter(x=>x=='a').length}</td><td>${m.filter(x=>x=='u').length}</td></tr>`;
+ }).join('');
+}
+
+/* Отчёт */
+const ru=d=>d.split('-').reverse().join('.');
+function resetReport(){
+ $('sheet').hidden=true;$('print').disabled=true;
+ $('rmsg').textContent=T('Выберите параметры и нажмите «Сформировать отчёт». В окне печати можно сохранить его в PDF.');
+}
+$('rsubject').onchange=$('rtype').onchange=$('from').onchange=$('to').onchange=resetReport;
+$('make').onclick=()=>{
+ resetReport();
+ const sub=$('rsubject').value,from=$('from').value,to=$('to').value,type=$('rtype').value;
+ const list=lessons.filter(l=>(!sub||l.subject==sub)&&(!type||l.type==type)&&(!from||l.date>=from)&&(!to||l.date<=to));
+ if(!list.length){$('rmsg').textContent=T('За выбранный период занятий нет. Измените параметры.');return}
+ // до 30 занятий в одной таблице; ширина столбцов одинакова во всех частях
+ const SIZE=30,legend=`<div class="legend">${T('Обозначения: «+» — присутствовал; «Н» — отсутствовал; «УП» — уважительная причина.')}</div>`;
+ const sign=`<div class="sign"><div>${T('Староста группы')} ______________ Иванов И. И.</div><div>${T('Преподаватель')} ______________</div></div>`;
+ let tables='';
+ for(let k=0;k<list.length;k+=SIZE){
+  const part=list.slice(k,k+SIZE),cols=list.length>SIZE?SIZE:Math.max(part.length,12),empty=cols-part.length;
+  const last=k+SIZE>=list.length,total=(i,m)=>list.filter(l=>l.marks[i]==m).length;
+  const pad=tag=>`<${tag}></${tag}>`.repeat(empty);
+  const table=`<div class="scroll"><table class="marks" style="min-width:${180+cols*26+(last?88:0)}px"><colgroup><col style="width:26px"><col style="width:130px">${'<col>'.repeat(cols)}${last?'<col style="width:44px"><col style="width:44px">':''}</colgroup><thead><tr><th>№</th><th>${T('ФИО студента')}</th>${part.map(l=>`<th>${ru(l.date).slice(0,5)}<small>${T(l.type)} · ${l.pair}</small></th>`).join('')}${pad('th')}${last?`<th>${T('Всего')}<br>${T('Н')}</th><th>${T('Всего')}<br>${T('УП')}</th>`:''}</tr></thead><tbody>${
+   STUDENTS.map((s,i)=>`<tr><td>${i+1}</td><td>${s}</td>${part.map(l=>`<td>${l.marks[i]=='p'?'+':T(MARK[l.marks[i]])}</td>`).join('')}${pad('td')}${last?`<td>${total(i,'a')}</td><td>${total(i,'u')}</td>`:''}</tr>`).join('')
+  }</tbody></table></div>`;
+  // подписи не отрываются от последней таблицы
+  tables+=`<div class="block">${table}${last?legend+sign:''}</div>`;
+ }
+ const t=new Date(),today=t.toLocaleDateString({ru:'ru-RU',en:'en-GB',fr:'fr-FR',zh:'zh-CN'}[lang]);
+ const kind=T({'Л':'лекции','П':'практики'}[type]||'лекции и практики');
+ $('sheet').innerHTML=`<h3>${T('ЖУРНАЛ УЧЁТА ПОСЕЩАЕМОСТИ')}<br>${T('по дисциплине')} «${T(sub)}» (${kind})</h3>
+  <div class="center">${T('Учебный прототип · демонстрационные данные')}<br>${T('Группа')} ${GROUP} · ${T('Осенний семестр 2026/2027 уч. года')}</div>
+  <div class="row meta"><span>${T('В шапке столбца: дата, тип занятия (Л/П) · номер пары')}</span><span>${T('Сформирован')}: ${today}</span></div>${tables}`;
+ $('sheet').classList.toggle('dense',STUDENTS.length>15);
+ $('sheet').hidden=false;$('print').disabled=false;
+ $('rmsg').textContent=`${T('Отчёт сформирован. Занятий')}: ${list.length}`;
+};
+$('print').onclick=()=>window.print();
+
+collect();load();tab('journal');go('home');setLang(lang);
+</script>
+</body>
+</html>
